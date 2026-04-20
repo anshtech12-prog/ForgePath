@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your Forge Path profile — view your rank, XP, and earned badges.">
+  <title>Profile — Forge Path</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: white;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+      position: relative;
+    }
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color), #8b5cf6);
+      z-index: -1;
+      opacity: 0.3;
+      filter: blur(8px);
+    }
+    .profile-info h1 { margin-bottom: 0.25rem; font-size: 1.5rem; }
+    .profile-info p { color: var(--text-secondary); margin-bottom: 0.5rem; font-size: 0.9rem; }
+    .profile-badges-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .profile-badge-card {
+      background: var(--surface-muted);
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 130px;
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+    .profile-badge-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-glow);
+    }
+    .profile-badge-card .badge-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .profile-badge-card strong { font-size: 0.85rem; }
+    .profile-badge-card .badge-date { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 0.25rem; }
+    
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .profile-stat {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+    }
+    .profile-stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .profile-stat-label {
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .profile-header { flex-direction: column; text-align: center; }
+      .profile-info > div { justify-content: center; }
+      .profile-stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a href="/dashboard" class="navbar-brand" style="gap:0.6rem;"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><polygon points="16,3 29,16 16,29 3,16" fill="#0f172a" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="11" r="2" fill="#f97316"/><path d="M16 23V14M12 18l4-4 4 4" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="width:1px;height:22px;background:rgba(255,255,255,0.2);margin:0 0.1rem;"></div><div style="display:flex;flex-direction:column;justify-content:center;line-height:1;"><div style="display:flex;align-items:baseline;"><span style="color:var(--text-primary);font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Forge</span><span style="color:#f97316;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Path</span></div><span style="font-size:0.4rem;color:var(--text-tertiary);letter-spacing:0.12em;font-weight:600;margin-top:0.15rem;text-transform:uppercase;">Forge Your Career Path</span></div></a>
+    </div>
+    <div class="navbar-nav">
+      <span id="userGreeting"></span>
+      <div style="position:relative;"><button class="notif-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-badge" id="notifBadge" data-count="0"></span></button><div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><h4>Notifications</h4><button class="notif-mark-read" id="notifMarkRead">Mark all read</button></div><div class="notif-list" id="notifList"><div class="notif-empty"><span>🔔</span>Loading...</div></div></div></div>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <div class="app-wrapper">
+    <aside class="sidebar"><nav class="sidebar-nav">
+      <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+      <a href="/experiments" class="sidebar-link">🧪 My Experiments</a>
+      <a href="/add-experiment" class="sidebar-link">➕ Add Experiment</a>
+      <a href="/compare" class="sidebar-link">⚖️ Compare</a>
+      <a href="/profile" class="sidebar-link active">👤 Profile</a>
+      <a href="/about-us" class="sidebar-link">ℹ️ About Us</a>
+      <a href="/manual" class="sidebar-link">📖 User Manual</a>
+    </nav></aside>
+
+    <main class="main-content">
+      <div class="card">
+        <div class="profile-header">
+          <div class="avatar" id="avatarInitials">U</div>
+          <div class="profile-info">
+            <h1 id="profileName">Loading...</h1>
+            <p id="profileEmail">loading@example.com</p>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <span class="badge badge-primary" id="profileTier">Tier</span>
+              <span class="badge" id="profileXp" style="font-family:'JetBrains Mono',monospace;">0 XP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-stats-grid" id="profileStatsGrid">
+          <div class="profile-stat"><div class="profile-stat-value" id="pStatExp">—</div><div class="profile-stat-label">Experiments</div></div>
+          <div class="profile-stat"><div class="profile-stat-value" id="pStatBadges">—</div><div class="profile-stat-label">Badges</div></div>
+          <div class="profile-stat"><div class="profile-stat-value" id="pStatJoined">—</div><div class="profile-stat-label">Member Since</div></div>
+        </div>
+
+        <h3 class="mb-4" style="margin-top:2rem;">Acquired Badges</h3>
+        <div id="profileBadges" class="profile-badges-grid">
+          <div class="skeleton" style="width:130px;height:100px;border-radius:var(--radius-lg);"></div>
+          <div class="skeleton" style="width:130px;height:100px;border-radius:var(--radius-lg);"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

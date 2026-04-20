@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Forge Path — the premium research journal for modern developers.">
+  <title>About Us — Forge Path</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .about-container { max-width: 900px; margin: 0 auto; }
+    .hero-section { text-align: center; margin-bottom: 4rem; }
+    .hero-h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #3b82f6, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero-p { font-size: 1.1rem; color: var(--text-secondary); max-width: 550px; margin: 0 auto; line-height: 1.7; }
+    
+    .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 4rem; }
+    .v-card {
+      padding: 2rem;
+      border-radius: var(--radius-xl);
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+    .v-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-violet));
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .v-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg), var(--shadow-glow); }
+    .v-card:hover::before { opacity: 1; }
+    .v-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+    .v-h3 { font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--primary-color); font-weight: 700; }
+    .v-p { color: var(--text-secondary); line-height: 1.7; font-size: 0.92rem; }
+
+    .maker-section {
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .maker-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-border), transparent);
+    }
+    .maker-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+      flex-shrink: 0;
+    }
+    .maker-content { flex: 1; }
+    .maker-h2 { font-size: 1.75rem; margin-bottom: 0.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .maker-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+    .maker-p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-size: 0.92rem; }
+    .social-links { display: flex; gap: 0.75rem; }
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      transition: all var(--transition-fast);
+      font-size: 1.1rem;
+    }
+    .social-link:hover { background: var(--primary-color); color: white; transform: scale(1.1); }
+
+    @media (max-width: 768px) {
+      .hero-h1 { font-size: 2rem; }
+      .maker-section { flex-direction: column; text-align: center; }
+      .maker-img { margin: 0 auto; }
+      .social-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a href="/dashboard" class="navbar-brand" style="gap:0.6rem;"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><polygon points="16,3 29,16 16,29 3,16" fill="#0f172a" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="11" r="2" fill="#f97316"/><path d="M16 23V14M12 18l4-4 4 4" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="width:1px;height:22px;background:rgba(255,255,255,0.2);margin:0 0.1rem;"></div><div style="display:flex;flex-direction:column;justify-content:center;line-height:1;"><div style="display:flex;align-items:baseline;"><span style="color:var(--text-primary);font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Forge</span><span style="color:#f97316;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Path</span></div><span style="font-size:0.4rem;color:var(--text-tertiary);letter-spacing:0.12em;font-weight:600;margin-top:0.15rem;text-transform:uppercase;">Forge Your Career Path</span></div></a>
+    </div>
+    <div class="navbar-nav">
+      <span id="userGreeting"></span>
+      <div style="position:relative;"><button class="notif-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-badge" id="notifBadge" data-count="0"></span></button><div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><h4>Notifications</h4><button class="notif-mark-read" id="notifMarkRead">Mark all read</button></div><div class="notif-list" id="notifList"><div class="notif-empty"><span>🔔</span>Loading...</div></div></div></div>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <div class="app-wrapper">
+    <aside class="sidebar"><nav class="sidebar-nav">
+      <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+      <a href="/experiments" class="sidebar-link">🧪 My Experiments</a>
+      <a href="/add-experiment" class="sidebar-link">➕ Add Experiment</a>
+      <a href="/compare" class="sidebar-link">⚖️ Compare</a>
+      <a href="/profile" class="sidebar-link">👤 Profile</a>
+      <a href="/about-us" class="sidebar-link active">ℹ️ About Us</a>
+      <a href="/manual" class="sidebar-link">📖 User Manual</a>
+    </nav></aside>
+
+    <main class="main-content">
+      <div class="about-container">
+        <section class="hero-section">
+          <h1 class="hero-h1">Forging the Future<br>of Development</h1>
+          <p class="hero-p">Forge Path is a premium research journal designed for modern developers to document, compare, and synthesize technological breakthroughs.</p>
+        </section>
+
+        <section class="mission-grid">
+          <div class="card v-card">
+            <span class="v-icon">🎯</span>
+            <h3 class="v-h3">Our Mission</h3>
+            <p class="v-p">To provide a structured environment where developers can treat their learning like a scientific experiment, leading to better architectural decisions.</p>
+          </div>
+          <div class="card v-card">
+            <span class="v-icon">🔬</span>
+            <h3 class="v-h3">Data-Driven Growth</h3>
+            <p class="v-p">We believe that tracking failed experiments is just as important as tracking successes. Knowledge is forged in the fire of trial and error.</p>
+          </div>
+        </section>
+
+        <section class="card maker-section">
+          <img src="https://ui-avatars.com/api/?name=Admin&background=3b82f6&color=fff&size=180&bold=true" alt="The Maker" class="maker-img">
+          <div class="maker-content">
+            <span class="maker-tag">Lead Architect & Founder</span>
+            <h2 class="maker-h2">The Alchemist</h2>
+            <p class="maker-p">Passionate about building tools that empower developers to write cleaner, more efficient, and more thoughtful code. Forge Path is the manifestation of a decade of research into developer productivity.</p>
+            <div class="social-links">
+              <a href="#" class="social-link" title="GitHub">🐙</a>
+              <a href="#" class="social-link" title="LinkedIn">💼</a>
+              <a href="#" class="social-link" title="Twitter">🐦</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edit your experiment on Forge Path.">
+  <title>Edit Experiment — Forge Path</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/experiment.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a href="/dashboard" class="navbar-brand" style="gap:0.6rem;"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><polygon points="16,3 29,16 16,29 3,16" fill="#0f172a" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="11" r="2" fill="#f97316"/><path d="M16 23V14M12 18l4-4 4 4" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="width:1px;height:22px;background:rgba(255,255,255,0.2);margin:0 0.1rem;"></div><div style="display:flex;flex-direction:column;justify-content:center;line-height:1;"><div style="display:flex;align-items:baseline;"><span style="color:var(--text-primary);font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Forge</span><span style="color:#f97316;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Path</span></div><span style="font-size:0.4rem;color:var(--text-tertiary);letter-spacing:0.12em;font-weight:600;margin-top:0.15rem;text-transform:uppercase;">Forge Your Career Path</span></div></a>
+    </div>
+    <div class="navbar-nav">
+      <span id="userGreeting"></span>
+      <div style="position:relative;"><button class="notif-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-badge" id="notifBadge" data-count="0"></span></button><div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><h4>Notifications</h4><button class="notif-mark-read" id="notifMarkRead">Mark all read</button></div><div class="notif-list" id="notifList"><div class="notif-empty"><span>🔔</span>Loading...</div></div></div></div>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <div class="app-wrapper">
+    <aside class="sidebar"><nav class="sidebar-nav">
+      <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+      <a href="/experiments" class="sidebar-link">🧪 My Experiments</a>
+      <a href="/add-experiment" class="sidebar-link active">➕ Add Experiment</a>
+      <a href="/compare" class="sidebar-link">⚖️ Compare</a>
+      <a href="/profile" class="sidebar-link">👤 Profile</a>
+      <a href="/about-us" class="sidebar-link">ℹ️ About Us</a>
+      <a href="/manual" class="sidebar-link">📖 User Manual</a>
+    </nav></aside>
+
+    <main class="main-content">
+      <div class="mb-6" style="display:flex;align-items:center;gap:1rem;">
+        <a href="/experiments" class="btn btn-secondary btn-sm">← Back</a>
+        <h1 style="margin:0;">Edit Experiment</h1>
+      </div>
+
+      <div class="card mb-6">
+        <form id="experimentForm">
+          <div class="form-grid">
+            <div class="form-group col-span-2"><label class="form-label" for="title">Title *</label><input type="text" id="title" class="form-control" required></div>
+            <div class="form-group"><label class="form-label" for="technology">Technology *</label><input type="text" id="technology" class="form-control" required></div>
+            <div class="form-group"><label class="form-label" for="framework">Framework</label><input type="text" id="framework" class="form-control"></div>
+            <div class="form-group"><label class="form-label" for="category">Category</label><input type="text" id="category" class="form-control"></div>
+            <div class="form-group"><label class="form-label" for="status">Status</label><select id="status" class="form-control"><option value="Draft">Draft</option><option value="In Progress">In Progress</option><option value="Success">Success</option><option value="Failed">Failed</option></select></div>
+            <div class="form-group"><label class="form-label" for="difficulty">Difficulty</label><select id="difficulty" class="form-control"><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></div>
+            <div class="form-group"><label class="form-label" for="tags">Tags (comma separated)</label><input type="text" id="tags" class="form-control"></div>
+          </div>
+          <div class="form-group mt-4"><label class="form-label" for="setupDetails">Setup Details</label><textarea id="setupDetails" class="form-control" rows="3"></textarea></div>
+          <div class="form-group mt-4"><label class="form-label" for="stepsPerformed">Steps Performed</label><textarea id="stepsPerformed" class="form-control" rows="4"></textarea></div>
+          <div class="form-grid mt-4">
+            <div class="form-group"><label class="form-label" for="expectedResult">Expected Result</label><textarea id="expectedResult" class="form-control" rows="3"></textarea></div>
+            <div class="form-group"><label class="form-label" for="observedOutcome">Observed Outcome</label><textarea id="observedOutcome" class="form-control" rows="3"></textarea></div>
+          </div>
+          <div class="form-grid mt-4">
+            <div class="form-group"><label class="form-label" for="issuesFaced">Issues Faced</label><textarea id="issuesFaced" class="form-control" rows="3"></textarea></div>
+            <div class="form-group"><label class="form-label" for="solutionNotes">Solution Notes</label><textarea id="solutionNotes" class="form-control" rows="3"></textarea></div>
+          </div>
+          <div class="mt-4"><button type="submit" class="btn btn-primary w-100" id="saveExperimentBtn" style="padding:0.85rem;">Save Changes</button></div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/experiment.js"></script>
+</body>
+</html>

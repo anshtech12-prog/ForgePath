@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForgePath — Sign In</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1a35;
+      --bg2: #091428;
+      --s1: #0d1a35;
+      --s2: #112244;
+      --s3: #163060;
+      --s4: #1a3870;
+      --b1: rgba(59, 130, 246, .1);
+      --b2: rgba(59, 130, 246, .22);
+      --b3: rgba(59, 130, 246, .38);
+
+      --ember: #3b82f6;
+      --ember2: #60a5fa;
+      --ember3: #93c5fd;
+      --molten: #2563eb;
+      --molten2: #3b82f6;
+      --ash: #e8e0d4;
+      --ash2: #c9bfb0;
+      --violet: #a78bfa;
+      --violet2: #c4b5fd;
+      --teal: #2dd4bf;
+      --rose: #fb7185;
+
+      --txt: #f0ebe2;
+      --muted: #7a6f88;
+      --dim: #4a4460;
+
+      /* Blue tones for form */
+      --blue-glow: rgba(59, 130, 246, 0.25);
+      --blue-border: rgba(99, 179, 237, 0.25);
+      --blue-accent: #3b82f6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+    html { height: 100% }
+    body { height: 100%; overflow: hidden }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(145deg, #0d1a35, #091428);
+      color: var(--txt);
+      display: flex;
+    }
+
+    /* ═══════════ LIGHTNING CANVAS ═══════════ */
+    #lightning-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ═══════════ LEFT PANEL ═══════════ */
+    .left {
+      width: 52%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0d1a35, #091428);
+      z-index: 1;
+    }
+
+    .left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 30% 70%, rgba(59, 130, 246, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, rgba(99, 179, 237, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 80% at 10% 50%, rgba(147, 197, 253, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .left::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* FORGE SPARKS */
+    .sparks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .spark {
+      position: absolute;
+      bottom: -10px;
+      width: 2px;
+      border-radius: 999px;
+      animation: rise linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0 }
+      10%  { opacity: .9 }
+      80%  { opacity: .6 }
+      100% { transform: translateY(-100vh) translateX(var(--drift)) scale(.3); opacity: 0 }
+    }
+
+    .left-brand { position: relative; z-index: 2; animation: slideIn .7s ease both; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .brand-icon {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 24px rgba(59, 130, 246, .5), 0 0 0 1px rgba(59, 130, 246, .3);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-icon::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, .4), transparent);
+      z-index: -1;
+    }
+
+    .brand-wordmark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: .08em;
+      line-height: 1;
+    }
+    .brand-wordmark .forge { color: var(--txt) }
+    .brand-wordmark .path  { color: #f97316 }
+
+    /* ══════ FLIP-FLOP BG FORGEPATH ══════ */
+    .bg-forge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 9rem;
+      letter-spacing: .2em;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 1;
+
+      /* 3D perspective flip */
+      perspective: 800px;
+      transform-style: preserve-3d;
+
+      animation: flipFlop 4s ease-in-out infinite;
+      transform-origin: center center;
+
+      /* gradient text */
+      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(99,179,237,0.15), rgba(59,130,246,0.12));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 100%;
+    }
+
+    @keyframes flipFlop {
+      0%   { transform: translate(-50%, -50%) rotateY(0deg)   scale(1);   filter: brightness(1); }
+      25%  { transform: translate(-50%, -50%) rotateY(90deg)  scale(0.85); filter: brightness(1.8); }
+      50%  { transform: translate(-50%, -50%) rotateY(180deg) scale(1);   filter: brightness(1); }
+      75%  { transform: translate(-50%, -50%) rotateY(270deg) scale(0.85); filter: brightness(1.8); }
+      100% { transform: translate(-50%, -50%) rotateY(360deg) scale(1);   filter: brightness(1); }
+    }
+
+    .left-headline {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: #60a5fa;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      animation: slideIn .7s .1s ease both;
+      opacity: 0;
+      animation-fill-mode: both;
+    }
+    .left-eyebrow::before { content: '//'; color: var(--dim) }
+
+    .left-h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -.03em;
+      margin-bottom: 1.4rem;
+      animation: slideIn .7s .18s ease both;
+      opacity: 0;
+      animation-fill-mode: both;
+    }
+
+    .left-h1 .line2 {
+      display: block;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      background-size: 200% 100%;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50% }
+      50%       { background-position: 100% 50% }
+    }
+
+    .left-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.7;
+      max-width: 400px;
+      animation: slideIn .7s .26s ease both;
+      opacity: 0;
+      animation-fill-mode: both;
+    }
+
+    .feat-pills {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      animation: slideIn .7s .34s ease both;
+      opacity: 0;
+      animation-fill-mode: both;
+    }
+
+    .fpill {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .38rem .85rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, .08);
+      border: 1px solid rgba(59, 130, 246, .2);
+      font-size: .78rem;
+      color: #93c5fd;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .fpill::before { content: '✦'; font-size: .55rem; color: #3b82f6 }
+
+    /* (Stats section removed) */
+
+    .anvil-deco {
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ═══════════ RIGHT PANEL ═══════════ */
+    .right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      z-index: 1;
+    }
+
+    .right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 80% at 50% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 20%, rgba(99, 179, 237, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ══════ BLUISH FORM CARD ══════ */
+    .form-card {
+      background: linear-gradient(145deg, #0d1a35, #091428);
+      border: 1px solid rgba(99, 179, 237, 0.2);
+      border-radius: 24px;
+      padding: 2.8rem;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, .6),
+        0 0 0 1px rgba(59, 130, 246, 0.1),
+        0 0 60px rgba(59, 130, 246, 0.08),
+        inset 0 1px 0 rgba(99, 179, 237, 0.1);
+      animation: popIn .65s cubic-bezier(.22, 1, .36, 1) both;
+      max-height: calc(100vh - 4rem);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.94) translateY(20px) }
+      to   { opacity: 1; transform: scale(1) translateY(0) }
+    }
+
+    /* top glow line — now bluish */
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99, 179, 237, 0.8), transparent);
+      border-radius: 999px;
+    }
+
+    /* subtle blue inner glow */
+    .form-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      background: rgba(9, 20, 40, 0.8);
+      border: 1px solid rgba(99, 179, 237, 0.1);
+      border-radius: 14px;
+      padding: .35rem;
+      margin-bottom: 2.2rem;
+      gap: .3rem;
+      flex-shrink: 0;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: .55rem;
+      border-radius: 11px;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s;
+    }
+
+    .tab.on {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 3px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    /* FORM SECTION */
+    .fs { display: none; animation: fadeForm .3s ease both }
+
+    .fs.on {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: .3rem;
+      padding-bottom: 20px;
+    }
+
+    .fs.on::-webkit-scrollbar { width: 4px }
+    .fs.on::-webkit-scrollbar-track { background: transparent }
+    .fs.on::-webkit-scrollbar-thumb { background: rgba(99, 179, 237, 0.2); border-radius: 4px }
+    .fs.on::-webkit-scrollbar-thumb:hover { background: rgba(99, 179, 237, 0.4) }
+
+    @keyframes fadeForm {
+      from { opacity: 0; transform: translateY(8px) }
+      to   { opacity: 1; transform: translateY(0) }
+    }
+
+    .card-hdr { margin-bottom: .4rem }
+    .card-hdr h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: .25rem;
+    }
+    .card-hdr h2 em { font-style: italic; color: #63b3ed }
+    .card-hdr p { font-size: .85rem; color: var(--muted); line-height: 1.6 }
+
+    /* FIELD GROUP */
+    .fg { display: flex; flex-direction: column; gap: .42rem }
+    .fg label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+
+    .input-wrap { position: relative }
+    .input-wrap input {
+      width: 100%;
+      background: rgba(9, 20, 40, 0.7);
+      border: 1px solid rgba(99, 179, 237, 0.15);
+      color: var(--txt);
+      padding: .72rem 1rem .72rem 2.8rem;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      outline: none;
+      transition: all .22s;
+    }
+
+    .input-wrap input:focus {
+      border-color: #63b3ed;
+      box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.14), 0 0 20px rgba(59, 130, 246, 0.1);
+      background: rgba(30, 64, 175, 0.08);
+    }
+
+    .input-wrap input::placeholder { color: var(--dim) }
+    .input-wrap input.error {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, .14);
+    }
+    .input-wrap input.success-field { border-color: var(--teal); }
+
+    .iico {
+      position: absolute;
+      left: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .95rem;
+      pointer-events: none;
+      transition: color .22s;
+      line-height: 1;
+    }
+    .input-wrap input:focus ~ .iico,
+    .input-wrap:focus-within .iico { color: #63b3ed }
+
+    .pw-toggle {
+      position: absolute;
+      right: .9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .88rem;
+      padding: .2rem;
+      transition: color .2s;
+      line-height: 1;
+    }
+    .pw-toggle:hover { color: #63b3ed }
+
+    .err-msg {
+      font-size: .75rem;
+      color: var(--rose);
+      margin-top: .25rem;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+      transition: all .2s;
+    }
+    .err-msg.show { opacity: 1; height: auto }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between }
+    .forgot {
+      font-size: .8rem;
+      color: #63b3ed;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -.01em;
+      transition: color .2s;
+    }
+    .forgot:hover { color: #93c5fd }
+
+    .check-row { display: flex; align-items: center; gap: .6rem; cursor: pointer }
+    .check-row input[type=checkbox] { width: 16px; height: 16px; accent-color: #3b82f6; cursor: pointer; flex-shrink: 0; }
+    .check-row span { font-size: .83rem; color: var(--muted) }
+    .check-row a { color: #63b3ed; text-decoration: none }
+    .check-row a:hover { color: #93c5fd }
+
+    /* SUBMIT BUTTON — blue toned */
+    .submit-btn {
+      width: 100%;
+      flex-shrink: 0;
+      padding: .85rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      border: none;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all .25s ease;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, .4), 0 0 0 1px rgba(99, 179, 237, .2);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 10px 35px rgba(59, 130, 246, .6), 0 0 20px rgba(59, 130, 246, .4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0) scale(.98);
+      box-shadow: 0 4px 15px rgba(59, 130, 246, .3);
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .15), transparent);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .submit-btn:hover::before { opacity: 1 }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
+      transition: all .6s ease;
+    }
+    .submit-btn:hover::after { left: 100%; }
+
+    .full-btn { width: 100%; margin-top: 1rem; flex-shrink: 0; }
+
+    .submit-btn.loading { pointer-events: none; opacity: .75 }
+    .submit-btn .btn-text { transition: opacity .2s }
+    .submit-btn .btn-spin {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, .3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg) } }
+    .submit-btn.loading .btn-text { display: none }
+    .submit-btn.loading .btn-spin { display: block }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--dim);
+      font-size: .75rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99, 179, 237, .2), transparent);
+    }
+
+    .switch-link { text-align: center; font-size: .83rem; color: var(--muted); margin-top: .5rem; }
+    .switch-link a { color: #63b3ed; text-decoration: none; font-weight: 600; cursor: pointer; }
+    .switch-link a:hover { color: #93c5fd }
+
+    /* SOCIAL LOGIN BUTTONS */
+    .social-auth { display: flex; flex-direction: column; gap: 0.6rem; margin-top: .2rem; }
+    .social-auth.row { flex-direction: row; }
+    .social-btn {
+      display: flex; align-items: center; justify-content: center; gap: .7rem;
+      flex: 1; padding: .75rem; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600;
+      background: rgba(9, 20, 40, 0.7); border: 1px solid rgba(99, 179, 237, 0.15);
+      color: var(--txt); cursor: pointer; transition: all .2s ease;
+    }
+    .social-btn:hover {
+      background: rgba(30, 64, 175, 0.15); border-color: #63b3ed; transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+    }
+    .social-btn:active { transform: translateY(0); }
+    
+    .social-btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .social-btn.loading .btn-lbl::after {
+      content: '...';
+      animation: dotPulse 1s steps(3) infinite;
+    }
+    @keyframes dotPulse {
+      0% { content: '.'; }
+      33% { content: '..'; }
+      66% { content: '...'; }
+    }
+
+    /* Lockout Banner */
+    .lockout-banner {
+      display: none;
+      padding: 0.75rem 1rem;
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      border-radius: 12px;
+      color: #fb7185;
+      font-size: 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+      animation: fadeForm 0.3s ease;
+    }
+    .lockout-banner.show { display: block; }
+    .lockout-timer {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f43f5e;
+    }
+
+    /* SUCCESS OVERLAY */
+    .success-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #0d1a35, #091428);
+      border-radius: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem;
+      gap: 1.2rem;
+      animation: popIn .5s ease both;
+      z-index: 20;
+    }
+    .success-overlay.show { display: flex }
+
+    .success-ring {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 30px rgba(59, 130, 246, .5);
+      animation: pulseb 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseb {
+      0%, 100% { box-shadow: 0 8px 30px rgba(59, 130, 246, .5) }
+      50%       { box-shadow: 0 8px 50px rgba(59, 130, 246, .8) }
+    }
+
+    .success-overlay h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800 }
+    .success-overlay h3 em { font-style: italic; color: #63b3ed }
+    .success-overlay p { color: var(--muted); font-size: .88rem; line-height: 1.65 }
+    .success-overlay .goto {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .65rem 1.6rem;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .88rem;
+      box-shadow: 0 4px 18px rgba(59, 130, 246, .4);
+      transition: all .22s;
+    }
+    .success-overlay .goto:hover { transform: translateY(-1px); box-shadow: 0 6px 26px rgba(59, 130, 246, .55) }
+
+    /* PASSWORD STRENGTH */
+    .pw-strength { margin-top: .4rem; height: 3px; background: rgba(9,20,40,0.8); border-radius: 3px; overflow: hidden; }
+    .pw-fill { height: 100%; border-radius: 3px; transition: all .3s; width: 0 }
+    .pw-fill.w { background: var(--rose); width: 33% }
+    .pw-fill.m { background: var(--molten); width: 66% }
+    .pw-fill.s { background: var(--teal); width: 100% }
+    .pw-label { font-family: 'JetBrains Mono', monospace; font-size: .63rem; margin-top: .25rem; transition: color .2s }
+    .pw-label.w { color: var(--rose) }
+    .pw-label.m { color: var(--molten) }
+    .pw-label.s { color: var(--teal) }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px) }
+      to   { opacity: 1; transform: translateX(0) }
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.4);
+      transform: scale(0);
+      animation: rippleAnim .6s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+    @media(max-width:900px) {
+      body { overflow: auto; flex-direction: column }
+      html, body { height: auto }
+      .left { width: 100%; padding: 2.5rem 2rem; min-height: auto }
+      .left-h1 { font-size: 2.5rem }
+      .left-stats { display: none }
+      .left-headline { padding: 2rem 0 }
+      .right { padding: 2rem; min-height: auto }
+      .form-card { height: auto; max-height: none; }
+      .bg-forge { font-size: 4rem; }
+    }
+
+    @media(max-width:480px) {
+      .form-card { padding: 2rem 1.5rem }
+      .tabs .tab { font-size: .8rem; padding: .45rem }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ LIGHTNING CANVAS ══ -->
+  <canvas id="lightning-canvas"></canvas>
+
+  <!-- ══ LEFT PANEL ══ -->
+  <div class="left">
+
+    <!-- FLIP-FLOP BG FORGEPATH -->
+    <div class="bg-forge">FORGEPATH</div>
+
+    <!-- Animated Sparks -->
+    <div class="sparks" id="sparks"></div>
+    <div class="anvil-deco"></div>
+
+    <!-- Brand -->
+    <div class="left-brand">
+      <div class="brand-row">
+        <svg width="46" height="46" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+          <polygon points="16,3 29,16 16,29 3,16" fill="#0f172a" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="16" cy="11" r="2" fill="#f97316"/>
+          <path d="M16 23V14M12 18l4-4 4 4" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="width:1px;height:38px;background:rgba(255,255,255,0.2);margin:0 0.5rem;"></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;line-height:1;">
+          <div class="brand-wordmark" style="display:flex;align-items:baseline;">
+            <span class="forge" style="color:var(--txt);">FORGE</span><span class="path" style="color:#f97316;">PATH</span>
+          </div>
+          <span style="font-size:0.65rem;color:var(--muted);letter-spacing:0.12em;font-weight:600;margin-top:0.3rem;text-transform:uppercase;font-family:'DM Sans', sans-serif;">Forge Your Career Path</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <div class="left-headline">
+      <div class="left-eyebrow">Developer Research Platform</div>
+      <h1 class="left-h1">
+        Forge Your<br>
+        <span class="line2">Knowledge Path</span>
+      </h1>
+      <p class="left-sub">Document experiments, compare technologies, and track your growth as a developer — all in one structured research journal.</p>
+      <div class="feat-pills">
+        <div class="fpill">Search & Filter</div>
+        <div class="fpill">Side-by-Side Compare</div>
+        <div class="fpill">Live Dashboard</div>
+        <div class="fpill">Progress Tracking</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ RIGHT PANEL ══ -->
+  <div class="right">
+    <div class="form-card">
+
+      <!-- SUCCESS OVERLAY -->
+      <div class="success-overlay" id="success-overlay">
+        <div class="success-ring">⚒</div>
+        <h3>Welcome to <em>ForgePath!</em></h3>
+        <p>Your path is ready. Redirecting you to your dashboard to start forging your knowledge.</p>
+        <a href="/dashboard" class="goto">Open Dashboard →</a>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab on" onclick="switchTab('login',this)">Sign In</button>
+        <button class="tab" onclick="switchTab('register',this)">Create Account</button>
+      </div>
+
+      <!-- ══ LOGIN FORM ══ -->
+      <div class="fs on" id="fs-login">
+        <div class="card-hdr">
+          <h2>Welcome <em>back</em></h2>
+          <p>Sign in to continue your research journey on ForgePath.</p>
+        </div>
+
+        <div class="fg">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="l-email" placeholder="you@example.com" autocomplete="email" oninput="clearErr('l-email-err')">
+            <span class="iico">✉</span>
+          </div>
+          <span class="err-msg" id="l-email-err"></span>
+        </div>
+
+        <div class="fg">
+          <div class="row-between">
+            <label>Password</label>
+            <a href="#" class="forgot">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password" oninput="clearErr('l-pass-err')">
+            <span class="iico">🔒</span>
+            <button class="pw-toggle" type="button" onclick="togglePw('l-pass', this)" tabindex="-1">👁</button>
+          </div>
+          <span class="err-msg" id="l-pass-err"></span>
+        </div>
+
+        <div class="row-between">
+          <label class="check-row">
+            <input type="checkbox" id="l-remember">
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <button class="submit-btn" onclick="doLogin()" id="login-btn">
+          <span class="btn-text">Sign In to ForgePath →</span>
+          <div class="btn-spin"></div>
+        </button>
+        
+        <div class="lockout-banner" id="lockout-banner">
+          ⚠️ Account locked. Try again in <span class="lockout-timer" id="lockout-timer">30</span>s
+        </div>
+
+        <div class="divider" style="margin: .5rem 0;"><span>OR CONTINUE WITH</span></div>
+        <div class="social-auth row">
+          <button class="social-btn" onclick="socialLogin('google', event)" type="button" id="btn-google-login">
+            <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span class="btn-lbl">Google</span>
+          </button>
+          <button class="social-btn" onclick="socialLogin('github', event)" type="button" id="btn-github-login">
+            <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#fff"/></svg>
+            <span class="btn-lbl">GitHub</span>
+          </button>
+        </div>
+
+        <div class="switch-link">Don't have an account? <a onclick="switchTab('register',document.querySelectorAll('.tab')[1])">Create one</a></div>
+      </div>
+
+      <!-- ══ REGISTER FORM ══ -->
+      <div class="fs" id="fs-register">
+        <div class="card-hdr">
+          <h2>Start your <em>path</em></h2>
+          <p>Create your ForgePath account and begin documenting your research.</p>
+        </div>
+
+        <div class="fg">
+          <label>Full Name</label>
+          <div class="input-wrap">
+            <input type="text" id="r-name" placeholder="Your name" autocomplete="name" oninput="clearErr('r-name-err')">
+            <span class="iico">◉</span>
+          </div>
+          <span class="err-msg" id="r-name-err"></span>
+        </div>
+
+        <div class="fg">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="r-email" placeholder="you@example.com" autocomplete="email" oninput="validateEmail()">
+            <span class="iico">✉</span>
+          </div>
+          <span class="err-msg" id="r-email-err"></span>
+        </div>
+
+        <div class="fg">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" id="r-pass" placeholder="Min 6 characters" autocomplete="new-password" oninput="checkStrength()">
+            <span class="iico">🔒</span>
+            <button class="pw-toggle" type="button" onclick="togglePw('r-pass', this)" tabindex="-1">👁</button>
+          </div>
+          <div class="pw-strength"><div class="pw-fill" id="pw-fill"></div></div>
+          <span class="pw-label" id="pw-label"></span>
+          <span class="err-msg" id="r-pass-err"></span>
+        </div>
+
+        <div class="fg">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <input type="password" id="r-pass2" placeholder="Repeat password" autocomplete="new-password" oninput="clearErr('r-pass2-err')">
+            <span class="iico">🔐</span>
+          </div>
+          <span class="err-msg" id="r-pass2-err"></span>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="r-agree">
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+        <span class="err-msg" id="r-agree-err"></span>
+
+        <button class="submit-btn full-btn" onclick="doRegister()" id="reg-btn">
+          <span class="btn-text">Create My Account →</span>
+          <div class="btn-spin"></div>
+        </button>
+
+        <div class="divider" style="margin: .5rem 0;"><span>OR CONTINUE WITH</span></div>
+        <div class="social-auth row">
+          <button class="social-btn" onclick="socialLogin('google', event)" type="button" id="btn-google-reg">
+            <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span class="btn-lbl">Google</span>
+          </button>
+          <button class="social-btn" onclick="socialLogin('github', event)" type="button" id="btn-github-reg">
+            <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#fff"/></svg>
+            <span class="btn-lbl">GitHub</span>
+          </button>
+        </div>
+
+        <div class="switch-link">Already have an account? <a onclick="switchTab('login',document.querySelectorAll('.tab')[0])">Sign in</a></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    /* ══ TAB SWITCH ══ */
+    function switchTab(mode, el) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      document.querySelectorAll('.fs').forEach(s => s.classList.remove('on'));
+      el.classList.add('on');
+      document.getElementById('fs-' + mode).classList.add('on');
+    }
+
+    /* ══ LOGIN ══ */
+    async function doLogin() {
+      const email = document.getElementById('l-email').value.trim();
+      const pass  = document.getElementById('l-pass').value;
+      let valid = true;
+      if (!email) { showErr('l-email-err', 'Email is required'); valid = false; }
+      else if (!/^\S+@\S+\.\S+$/.test(email)) { showErr('l-email-err', 'Enter a valid email address'); valid = false; }
+      if (!pass) { showErr('l-pass-err', 'Password is required'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      btn.classList.add('loading');
+      
+      try {
+        const response = await api.post('/auth/login', { email, password: pass });
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        if (response.success) {
+          localStorage.setItem('forgepath_token', response.data.token);
+          localStorage.setItem('forgepath_user', JSON.stringify(response.data.user || response.data));
+          window.location.href = '/dashboard';
+        } else {
+          showErr('l-pass-err', response.message || 'Invalid email or password.');
+          shakeCard();
+          if (response.lockRemaining) {
+            startRetryTimer(response.lockRemaining);
+          }
+        }
+      } catch (err) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        showErr('l-pass-err', err.message || 'Invalid email or password.');
+        shakeCard();
+        if (err.lockRemaining) {
+          startRetryTimer(Math.ceil(err.lockRemaining));
+        }
+      }
+    }
+
+    /* ══ REGISTER ══ */
+    async function doRegister() {
+      const name  = document.getElementById('r-name').value.trim();
+      const email = document.getElementById('r-email').value.trim();
+      const pass  = document.getElementById('r-pass').value;
+      const pass2 = document.getElementById('r-pass2').value;
+      const agree = document.getElementById('r-agree').checked;
+      let valid = true;
+
+      if (!name)  { showErr('r-name-err', 'Full name is required'); valid = false; }
+      if (!email) { showErr('r-email-err', 'Email is required'); valid = false; }
+      else if (!/^\S+@\S+\.\S+$/.test(email)) { showErr('r-email-err', 'Enter a valid email address'); valid = false; }
+      if (!pass || pass.length < 6) { showErr('r-pass-err', 'Password must be at least 6 characters'); valid = false; }
+      if (pass !== pass2) { showErr('r-pass2-err', 'Passwords do not match'); valid = false; }
+      if (!agree) { showErr('r-agree-err', 'Please agree to the terms to continue'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('reg-btn');
+      btn.disabled = true;
+      btn.classList.add('loading');
+      
+      try {
+        const response = await api.post('/auth/register', { name, email, password: pass });
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        if (response.success) {
+          localStorage.setItem('forgepath_token', response.data.token);
+          localStorage.setItem('forgepath_user', JSON.stringify(response.data.user || response.data));
+          window.location.href = '/dashboard';
+        } else {
+          showErr('r-email-err', response.message || 'Registration failed');
+          shakeCard();
+        }
+      } catch (err) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        showErr('r-email-err', err.message || 'Registration failed. ' + (err.status ? `(Status: ${err.status})` : ''));
+        shakeCard();
+      }
+    }
+
+    /* ══ SOCIAL LOGIN (ACTIVE) ══ */
+    function socialLogin(provider, e) {
+      e.preventDefault();
+      const btn = e.currentTarget;
+      btn.classList.add('loading');
+      
+      // Redirect to OAuth endpoint
+      window.location.href = `/api/auth/${provider}`;
+    }
+
+    /* ══ RETRY TIMER (30s countdown after failed login) ══ */
+    let retryTimer = 30;
+    let retryInterval = null;
+
+    function startRetryTimer(seconds = 30) {
+      const btn = document.getElementById('login-btn');
+      const banner = document.getElementById('lockout-banner');
+      const timerEl = document.getElementById('lockout-timer');
+      if (!btn || !banner || !timerEl) return;
+
+      // Reset timer to seconds if a new failed attempt occurs
+      retryTimer = Math.max(1, seconds);
+
+      // Clear any existing interval to prevent duplicates
+      if (retryInterval) clearInterval(retryInterval);
+
+      // Disable button & show banner
+      btn.disabled = true;
+      btn.style.opacity = '0.4';
+      btn.style.cursor = 'not-allowed';
+      btn.classList.remove('loading');
+      banner.classList.add('show');
+      timerEl.textContent = retryTimer;
+
+      retryInterval = setInterval(() => {
+        retryTimer--;
+        timerEl.textContent = retryTimer;
+
+        if (retryTimer <= 0) {
+          clearInterval(retryInterval);
+          retryInterval = null;
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.cursor = '';
+          banner.classList.remove('show');
+          retryTimer = 30;
+        }
+      }, 1000);
+    }
+
+    // Check for token in URL (callback from social login)
+    window.addEventListener('load', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const token = urlParams.get('token');
+      
+      if (token) {
+        localStorage.setItem('forgepath_token', token);
+        // Fetch user data to complete the profile
+        try {
+          const res = await api.get('/auth/me');
+          if (res.success) {
+            localStorage.setItem('forgepath_user', JSON.stringify(res.data));
+            const overlay = document.getElementById('success-overlay');
+            overlay.querySelector('h3').innerHTML = `Welcome back, <em>${res.data.name}!</em>`;
+            overlay.classList.add('show');
+            setTimeout(() => window.location.href = '/dashboard', 1500);
+          }
+        } catch (err) {
+          console.error('Failed to fetch user after social login', err);
+        }
+      }
+    });
+
+    /* ══ PASSWORD VISIBILITY ══ */
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+    }
+
+    /* ══ PASSWORD STRENGTH ══ */
+    function checkStrength() {
+      const val  = document.getElementById('r-pass').value;
+      const fill = document.getElementById('pw-fill');
+      const lbl  = document.getElementById('pw-label');
+      clearErr('r-pass-err');
+      if (!val) { fill.className = 'pw-fill'; fill.style.width = '0'; lbl.textContent = ''; return; }
+      const score = (val.length >= 8 ? 1 : 0) + (/[A-Z]/.test(val) ? 1 : 0) + (/\d/.test(val) ? 1 : 0) + (/[!@#$%^&*]/.test(val) ? 1 : 0);
+      if (val.length < 6)    { fill.className = 'pw-fill w'; lbl.className = 'pw-label w'; lbl.textContent = 'Weak'; }
+      else if (score <= 2)   { fill.className = 'pw-fill m'; lbl.className = 'pw-label m'; lbl.textContent = 'Medium'; }
+      else                   { fill.className = 'pw-fill s'; lbl.className = 'pw-label s'; lbl.textContent = 'Strong ✓'; }
+    }
+
+    /* ══ EMAIL VALIDATE ══ */
+    function validateEmail() {
+      const val = document.getElementById('r-email').value.trim();
+      clearErr('r-email-err');
+      if (val && !/\S+@\S+\.\S+/.test(val)) showErr('r-email-err', 'Enter a valid email address');
+    }
+
+    /* ══ ERROR HELPERS ══ */
+    function showErr(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg; el.classList.add('show');
+      const input = el.previousElementSibling?.querySelector('input') || el.closest('.fg')?.querySelector('input');
+      if (input) input.classList.add('error');
+    }
+    function clearErr(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('show');
+      const input = el.previousElementSibling?.querySelector('input') || el.closest('.fg')?.querySelector('input');
+      if (input) input.classList.remove('error');
+    }
+
+    /* ══ SHAKE ══ */
+    function shakeCard() {
+      const card = document.querySelector('.form-card');
+      card.style.animation = 'none'; card.offsetHeight;
+      card.style.animation = 'shake .4s ease';
+      card.addEventListener('animationend', () => card.style.animation = '', { once: true });
+    }
+
+    /* ══ FORGE SPARKS ══ */
+    function createSpark() {
+      const container = document.getElementById('sparks');
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      const left  = 10 + Math.random() * 80;
+      const size  = 2 + Math.random() * 3;
+      const dur   = 3 + Math.random() * 5;
+      const delay = Math.random() * 4;
+      const drift = (Math.random() - .5) * 80;
+      const colors = ['#3b82f6','#60a5fa','#93c5fd','#2563eb','#1d4ed8'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const h = 8 + Math.random() * 18;
+      spark.style.cssText = `left:${left}%;width:${size}px;height:${h}px;background:linear-gradient(to top,${color},transparent);--drift:${drift}px;animation-duration:${dur}s;animation-delay:${delay}s;`;
+      container.appendChild(spark);
+      setTimeout(() => spark.remove(), (dur + delay) * 1000);
+    }
+    setInterval(createSpark, 220);
+    for (let i = 0; i < 14; i++) createSpark();
+
+    /* (Stat counter removed — stats section no longer exists) */
+
+    /* ══ SHAKE KEYFRAMES ══ */
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px)}30%{transform:translateX(8px)}45%{transform:translateX(-5px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}90%{transform:translateX(3px)}}`;
+    document.head.appendChild(styleEl);
+
+    /* ══ RIPPLE EFFECT ══ */
+    document.querySelectorAll('.submit-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const circle = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        circle.style.width = circle.style.height = size + 'px';
+        circle.style.left = e.clientX - rect.left - size/2 + 'px';
+        circle.style.top  = e.clientY - rect.top  - size/2 + 'px';
+        circle.classList.add('ripple');
+        this.appendChild(circle);
+        setTimeout(() => circle.remove(), 600);
+      });
+    });
+
+    /* ══ ENTER KEY ══ */
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      document.getElementById('fs-login').classList.contains('on') ? doLogin() : doRegister();
+    });
+
+    /* ══════════════════════════════════════════
+       LIGHTNING BOLT EFFECT — Canvas
+    ══════════════════════════════════════════ */
+    (function() {
+      const canvas = document.getElementById('lightning-canvas');
+      const ctx    = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      /* Generate a jagged lightning bolt path */
+      function makeBolt(x1, y1, x2, y2, roughness, depth) {
+        if (depth === 0) return [[x1, y1], [x2, y2]];
+        const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * roughness;
+        const my = (y1 + y2) / 2 + (Math.random() - 0.5) * roughness;
+        return [
+          ...makeBolt(x1, y1, mx, my, roughness * 0.55, depth - 1),
+          ...makeBolt(mx, my, x2, y2, roughness * 0.55, depth - 1)
+        ];
+      }
+
+      /* Draw a single lightning bolt with optional branch */
+      function drawBolt(pts, alpha, width, color) {
+        if (pts.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.strokeStyle = color;
+        ctx.lineWidth   = width;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = color;
+        ctx.shadowBlur  = 18;
+        ctx.stroke();
+        ctx.shadowBlur  = 0;
+        ctx.globalAlpha = 1;
+      }
+
+      const bolts = [];
+
+      function spawnBolt() {
+        const W = canvas.width;
+        const H = canvas.height;
+
+        /* Random start along top edge or left/right sides */
+        const side = Math.random();
+        let x1, y1, x2, y2;
+        if (side < 0.6) {
+          /* Top → bottom */
+          x1 = Math.random() * W;
+          y1 = 0;
+          x2 = x1 + (Math.random() - 0.5) * 300;
+          y2 = H * (0.3 + Math.random() * 0.7);
+        } else if (side < 0.8) {
+          /* Left → right */
+          x1 = 0;
+          y1 = Math.random() * H * 0.6;
+          x2 = W * (0.3 + Math.random() * 0.4);
+          y2 = y1 + (Math.random() - 0.5) * 200;
+        } else {
+          /* Right → left */
+          x1 = W;
+          y1 = Math.random() * H * 0.6;
+          x2 = W * (0.6 - Math.random() * 0.4);
+          y2 = y1 + (Math.random() - 0.5) * 200;
+        }
+
+        const roughness = 80 + Math.random() * 120;
+        const pts = makeBolt(x1, y1, x2, y2, roughness, 7);
+
+        /* Optional branch from a mid-point */
+        let branchPts = null;
+        if (Math.random() < 0.55) {
+          const idx = Math.floor(pts.length * (0.3 + Math.random() * 0.4));
+          const bx2 = pts[idx][0] + (Math.random() - 0.5) * 180;
+          const by2 = pts[idx][1] + 80 + Math.random() * 150;
+          branchPts = makeBolt(pts[idx][0], pts[idx][1], bx2, by2, roughness * 0.5, 5);
+        }
+
+        /* color: mostly electric blue/white, occasional orange/ember */
+        const colors = [
+          ['rgba(120,200,255,1)', 'rgba(200,230,255,0.85)'],
+          ['rgba(80,160,255,1)',  'rgba(160,210,255,0.7)'],
+          ['rgba(200,230,255,1)','rgba(255,255,255,0.9)'],
+          ['rgba(59,130,246,1)', 'rgba(147,197,253,0.7)'],
+        ];
+        const col = colors[Math.floor(Math.random() * colors.length)];
+
+        bolts.push({
+          pts, branchPts,
+          life: 0,
+          maxLife: 8 + Math.random() * 12,
+          colorCore: col[0],
+          colorGlow: col[1],
+          width: 1.2 + Math.random() * 1.5,
+        });
+      }
+
+      /* Spawn timing: random interval between 0.8s – 3s */
+      function scheduleSpawn() {
+        const delay = 800 + Math.random() * 2200;
+        setTimeout(() => {
+          spawnBolt();
+          if (Math.random() < 0.35) {
+            /* Sometimes spawn a second one quickly */
+            setTimeout(spawnBolt, 80 + Math.random() * 200);
+          }
+          scheduleSpawn();
+        }, delay);
+      }
+      scheduleSpawn();
+      /* Initial burst */
+      for (let i = 0; i < 2; i++) setTimeout(spawnBolt, i * 150);
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          const b = bolts[i];
+          b.life++;
+
+          /* Fade: flash in then fade out */
+          const progress = b.life / b.maxLife;
+          let alpha;
+          if (progress < 0.15)      alpha = progress / 0.15;
+          else if (progress < 0.4)  alpha = 1;
+          else                      alpha = 1 - (progress - 0.4) / 0.6;
+          alpha = Math.max(0, Math.min(1, alpha));
+
+          /* Glow pass (wide, transparent) */
+          drawBolt(b.pts, alpha * 0.25, b.width * 6, b.colorGlow);
+          /* Core pass */
+          drawBolt(b.pts, alpha * 0.9,  b.width,     b.colorCore);
+
+          if (b.branchPts) {
+            drawBolt(b.branchPts, alpha * 0.18, b.width * 4, b.colorGlow);
+            drawBolt(b.branchPts, alpha * 0.65, b.width * 0.7, b.colorCore);
+          }
+
+          if (b.life >= b.maxLife) bolts.splice(i, 1);
+        }
+
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+  </script>
+
+</body>
+</html>

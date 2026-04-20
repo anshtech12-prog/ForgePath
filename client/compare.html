@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare two experiments side-by-side on Forge Path.">
+  <title>Compare Experiments — Forge Path</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/experiment.css">
+  <style>
+    @media (max-width: 768px) {
+      .compare-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <a href="/dashboard" class="navbar-brand" style="gap:0.6rem;"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;"><polygon points="16,3 29,16 16,29 3,16" fill="#0f172a" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="11" r="2" fill="#f97316"/><path d="M16 23V14M12 18l4-4 4 4" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="width:1px;height:22px;background:rgba(255,255,255,0.2);margin:0 0.1rem;"></div><div style="display:flex;flex-direction:column;justify-content:center;line-height:1;"><div style="display:flex;align-items:baseline;"><span style="color:var(--text-primary);font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Forge</span><span style="color:#f97316;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;">Path</span></div><span style="font-size:0.4rem;color:var(--text-tertiary);letter-spacing:0.12em;font-weight:600;margin-top:0.15rem;text-transform:uppercase;">Forge Your Career Path</span></div></a>
+    </div>
+    <div class="navbar-nav">
+      <span id="userGreeting"></span>
+      <div style="position:relative;"><button class="notif-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-badge" id="notifBadge" data-count="0"></span></button><div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><h4>Notifications</h4><button class="notif-mark-read" id="notifMarkRead">Mark all read</button></div><div class="notif-list" id="notifList"><div class="notif-empty"><span>🔔</span>Loading...</div></div></div></div>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <div class="app-wrapper">
+    <aside class="sidebar"><nav class="sidebar-nav">
+      <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+      <a href="/experiments" class="sidebar-link">🧪 My Experiments</a>
+      <a href="/add-experiment" class="sidebar-link">➕ Add Experiment</a>
+      <a href="/compare" class="sidebar-link active">⚖️ Compare</a>
+      <a href="/profile" class="sidebar-link">👤 Profile</a>
+      <a href="/about-us" class="sidebar-link">ℹ️ About Us</a>
+      <a href="/manual" class="sidebar-link">📖 User Manual</a>
+    </nav></aside>
+
+    <main class="main-content">
+      <div class="mb-6">
+        <h1 style="margin:0;">Compare Experiments</h1>
+        <p class="text-secondary mt-2">Side-by-side analysis of two technical experiments.</p>
+      </div>
+      
+      <div class="card mb-6">
+        <div style="display:flex;gap:1.5rem;align-items:flex-end;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <label class="form-label">Experiment A</label>
+            <select id="exp1Select" class="form-control">
+              <option value="">Select Experiment 1...</option>
+            </select>
+          </div>
+          <div style="padding-bottom:0.7rem;color:var(--text-tertiary);font-weight:bold;font-size:1.1rem;">VS</div>
+          <div style="flex:1;min-width:200px;">
+            <label class="form-label">Experiment B</label>
+            <select id="exp2Select" class="form-control">
+              <option value="">Select Experiment 2...</option>
+            </select>
+          </div>
+          <div style="padding-bottom:0.1rem;">
+            <button id="compareBtn" class="btn btn-primary" disabled>Compare Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="comparisonResult" style="display:none;">
+        <div class="compare-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+          <div class="card" id="col1"></div>
+          <div class="card" id="col2"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/compare.js"></script>
+</body>
+</html>
